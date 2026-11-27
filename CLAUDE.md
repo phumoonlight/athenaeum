@@ -13,8 +13,9 @@ Consequences for working here:
 - There is **no repo-wide build, lint, or test command**. Every command is scoped to a
   single project directory. Always `cd` into the project first and read its
   `package.json` / `go.mod` / `pubspec.yaml` / `requirements.txt` for the real commands.
-- A project may carry its own `README.md` and `AGENTS.md` (design, invariants, gotchas) —
-  e.g. `workshop/site-marker/AGENTS.md`. Read them before changing that project.
+- A project may carry its own `README.md` and `AGENTS.md` / `CLAUDE.md` (design,
+  invariants, gotchas) — e.g. `archives/2026/site-marker/AGENTS.md`,
+  `archives/2026/chrome-web-marker/CLAUDE.md`. Read them before changing that project.
 - Projects are independent and must not import from each other.
 - Dependencies (`node_modules`, build output) are never committed — each project carries
   **its own `.gitignore`**. The root `.gitignore` only ignores `tmpclaude-*`, so a new
@@ -24,17 +25,22 @@ Consequences for working here:
 ## Layout
 
 ```
-workshop/       active, in-progress projects
+workshop/          active, in-progress projects (currently empty — only .gitkeep)
 archives/<year>/   finished or abandoned projects, filed by the year of the work
+                   (2016, 2017, 2019–2022, 2025, 2026)
 ```
 
-- New work starts in `workshop/<project-name>/`.
+- New work starts in `workshop/<project-name>/`. `workshop/.gitkeep` keeps the directory
+  tracked while it is empty; leave it in place.
 - When a project is done or abandoned, move the whole directory to
-  `archives/<year>/<project-name>/`. Some years carry a one-line `README.md` describing
-  that year's context (e.g. `archives/2021/README.md` → "Hobby projects").
+  `archives/<year>/<project-name>/` (a plain `git mv`, no content changes — as done for
+  the 2026 batch). Years 2016–2022 carry a one-line `README.md` describing that year's
+  context (e.g. `archives/2021/README.md` → "Hobby projects"); 2025 and 2026 do not.
 - Archived projects are historical records: **do not modernize, refactor, or fix them**
   unless explicitly asked. Old code is expected to look old.
-- `1.json` at the root is unrelated scratch data, not part of any project.
+- `archives/2026/` holds the most recent work: browser extensions (`site-marker`,
+  `chrome-web-marker`, `bookmark-plus`, `youtube-sidebar-live`), a Next
+  app (`clipboard-store`), and small Node/TS scripts (`test-smtp`, `vertica-poc`).
 
 ## Project shapes you'll encounter
 
@@ -42,13 +48,14 @@ Mostly Node/JS/TS (Express, Next, Nuxt, Vue, Angular, Nest, React), plus Go
 (`archives/2021/learn-go*`), Python (`archives/2022/learn-python/*`), C#
 (`archives/2021/learn-cs`), Flutter (`archives/2025/learn_flutter`), Java
 (`archives/2017/*`), and plain HTML/C. A few are non-npm: browser extensions
-(`workshop/youtube-sidebar-live` — MV3, no build step, loaded unpacked) and monorepos
+(`archives/2026/youtube-sidebar-live`, `archives/2026/chrome-web-marker` — MV3, no build
+step, loaded unpacked) and monorepos
 (`archives/2025/cms` — npm workspaces + turbo, so `npm run dev` there fans out via turbo).
 
 Typical single-project workflow:
 
 ```powershell
-cd workshop\test-smtp
+cd archives\2026\test-smtp
 npm install
 npm start
 ```
