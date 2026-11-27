@@ -1,0 +1,29 @@
+/* Injected into every page — keep the surface tiny and the names unlikely to
+   clash. Everything here restyles a link that is already on the page; nothing
+   of ours is ever added to it, so nothing can overlap or push the layout.
+
+   `!important` throughout because a single class loses to nearly any rule a site
+   writes for its own links — without it the page would decide, and on most
+   pages the marker would silently do nothing. */
+
+/* Links to pages still unread get a blue glow, the toolbar icon's unread blue.
+   A `drop-shadow` rather than a colour filter: sepia/hue-rotate only rework the
+   colour already there, so black or white link text would come out unchanged.
+   The glow follows the shape of the text or image and takes no space. */
+.wmk-unread-link {
+  filter: drop-shadow(0 0 1.5px #2f6fed) drop-shadow(0 0 1px #2f6fed) !important;
+}
+
+/* Both opacities come from the one Read link opacity setting — unread links take
+   half its fade, worked out in marker.js. Each is gated behind a class on the
+   page root, which is only there when the setting is below 100%. That keeps the
+   default a true no-op: at 100% the rules do not match at all, so a site that
+   fades its own visited links keeps doing exactly that. The variables are on the
+   root too, so changing the setting restyles every marked link at once. */
+.wmk-dim-read .wmk-read-link {
+  opacity: var(--wmk-read-opacity, 1) !important;
+}
+
+.wmk-dim-unread .wmk-unread-link {
+  opacity: var(--wmk-unread-opacity, 1) !important;
+}
